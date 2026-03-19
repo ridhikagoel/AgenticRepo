@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monthly Horoscope — Jyotish Vedic Astrology</title>
+  <meta name="description" content="Vedic monthly horoscope for all 12 moon signs — wealth, career, family, love, job, education and health." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/"><span class="star">✦</span> Jyotish</a>
+    <button class="nav-toggle" id="nav-toggle">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="/">Home</a><a href="birth-chart.html">Birth Chart</a>
+      <a href="monthly.html" class="active">Monthly</a><a href="yearly.html">Yearly</a>
+      <a href="birth-chart.html" class="nav-cta btn btn-sm">Get Your Chart ✦</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="hero-badge">✦ Rashi Monthly Horoscope ✦</div>
+  <h1 class="display-title" style="font-size:clamp(1.8rem,4vw,3rem);margin-top:.75rem">Monthly Horoscope</h1>
+  <p class="subtitle">Select your Moon Sign (Rashi) and the month for a detailed Vedic horoscope covering wealth, career, family, love, and more.</p>
+</div>
+
+<!-- MAIN -->
+<main style="padding:3rem 0 5rem">
+<div class="container">
+
+  <!-- SIGN + MONTH SELECTOR -->
+  <div class="card" style="max-width:900px;margin:0 auto 3rem">
+    <div class="card-header">
+      <span class="card-icon">☽</span>
+      <span class="card-title">Select Moon Sign (Rashi) & Month</span>
+    </div>
+
+    <!-- Moon Sign Grid -->
+    <div style="margin-bottom:1.5rem">
+      <div class="form-label" style="margin-bottom:.75rem">Your Moon Sign (Janma Rashi)</div>
+      <div class="sign-grid" id="sign-grid">
+        <div class="sign-card" data-sign="0">
+          <div class="sign-img-circle sign-bg-0"><span>🐏</span></div>
+          <div class="name">Aries</div><div class="sanskrit">Mesha</div>
+        </div>
+        <div class="sign-card" data-sign="1">
+          <div class="sign-img-circle sign-bg-1"><span>🐂</span></div>
+          <div class="name">Taurus</div><div class="sanskrit">Vrishabha</div>
+        </div>
+        <div class="sign-card" data-sign="2">
+          <div class="sign-img-circle sign-bg-2"><span>👫</span></div>
+          <div class="name">Gemini</div><div class="sanskrit">Mithuna</div>
+        </div>
+        <div class="sign-card" data-sign="3">
+          <div class="sign-img-circle sign-bg-3"><span>🦀</span></div>
+          <div class="name">Cancer</div><div class="sanskrit">Karka</div>
+        </div>
+        <div class="sign-card" data-sign="4">
+          <div class="sign-img-circle sign-bg-4"><span>🦁</span></div>
+          <div class="name">Leo</div><div class="sanskrit">Simha</div>
+        </div>
+        <div class="sign-card" data-sign="5">
+          <div class="sign-img-circle sign-bg-5"><span>🌾</span></div>
+          <div class="name">Virgo</div><div class="sanskrit">Kanya</div>
+        </div>
+        <div class="sign-card" data-sign="6">
+          <div class="sign-img-circle sign-bg-6"><span>⚖️</span></div>
+          <div class="name">Libra</div><div class="sanskrit">Tula</div>
+        </div>
+        <div class="sign-card" data-sign="7">
+          <div class="sign-img-circle sign-bg-7"><span>🦂</span></div>
+          <div class="name">Scorpio</div><div class="sanskrit">Vrishchika</div>
+        </div>
+        <div class="sign-card" data-sign="8">
+          <div class="sign-img-circle sign-bg-8"><span>🏹</span></div>
+          <div class="name">Sagittarius</div><div class="sanskrit">Dhanu</div>
+        </div>
+        <div class="sign-card" data-sign="9">
+          <div class="sign-img-circle sign-bg-9"><span>🐊</span></div>
+          <div class="name">Capricorn</div><div class="sanskrit">Makara</div>
+        </div>
+        <div class="sign-card" data-sign="10">
+          <div class="sign-img-circle sign-bg-10"><span>🏺</span></div>
+          <div class="name">Aquarius</div><div class="sanskrit">Kumbha</div>
+        </div>
+        <div class="sign-card" data-sign="11">
+          <div class="sign-img-circle sign-bg-11"><span>🐟</span></div>
+          <div class="name">Pisces</div><div class="sanskrit">Meena</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Month & Year -->
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="sel-month">Month</label>
+        <select class="form-control" id="sel-month">
+          <option value="1">January</option><option value="2">February</option>
+          <option value="3">March</option><option value="4">April</option>
+          <option value="5">May</option><option value="6">June</option>
+          <option value="7">July</option><option value="8">August</option>
+          <option value="9">September</option><option value="10">October</option>
+          <option value="11">November</option><option value="12">December</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="sel-year">Year</label>
+        <select class="form-control" id="sel-year"></select>
+      </div>
+    </div>
+
+    <div id="sel-error" class="alert alert-warning" style="display:none">
+      <span>⚠</span><span>Please select your Moon Sign first.</span>
+    </div>
+
+    <button class="btn btn-primary" id="get-monthly-btn">
+      ✦ Get Monthly Horoscope
+    </button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="monthly-results" style="display:none;max-width:1000px;margin:0 auto">
+
+    <!-- Header -->
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <div class="hero-badge" id="result-badge">Aries · March 2026</div>
+      <h2 id="result-title" class="section-title" style="font-size:1.8rem;margin-top:.75rem"></h2>
+      <div class="divider"></div>
+    </div>
+
+    <!-- Themes grid — will be populated by JS after AI response -->
+    <div id="themes-output"></div>
+
+    <!-- Try another -->
+    <div style="text-align:center;margin-top:3rem">
+      <button class="btn btn-outline" id="try-another-btn">← Try Another Sign or Month</button>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">✦ Jyotish</div>
+  <p class="footer-tagline">Classical Vedic Astrology · Rashi Monthly Predictions</p>
+  <span class="om-symbol">ॐ</span>
+  <div class="footer-links">
+    <a href="/">Home</a><a href="birth-chart.html">Birth Chart</a>
+    <a href="monthly.html">Monthly</a><a href="yearly.html">Yearly</a>
+  </div>
+  <p class="footer-copy">Predictions based on Vedic transits and classical Jyotish principles.</p>
+</footer>
+
+<button class="scroll-top" aria-label="Scroll to top">↑</button>
+
+<script src="js/app.js"></script>
+<script>
+const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const SANSKRIT = ['Mesha','Vrishabha','Mithuna','Karka','Simha','Kanya','Tula','Vrishchika','Dhanu','Makara','Kumbha','Meena'];
+const SYMBOLS  = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+
+const THEMES = [
+  { key:'wealth',  icon:'💰', title:'Wealth & Finance' },
+  { key:'career',  icon:'🏆', title:'Career & Success' },
+  { key:'family',  icon:'🏠', title:'Family & Home' },
+  { key:'love',    icon:'❤️',  title:'Love & Relationships' },
+  { key:'job',     icon:'💼', title:'Job & Workplace' },
+  { key:'edu',     icon:'📚', title:'Education & Skills' },
+  { key:'health',  icon:'🌿', title:'Health & Wellbeing' },
+];
+
+let selectedSign = null;
+
+// ─── YEAR SELECTOR ────────────────────────────────────────────────────────────
+const yearSel = document.getElementById('sel-year');
+const curYear = new Date().getFullYear();
+for (let y = curYear - 1; y <= curYear + 3; y++) {
+  const opt = document.createElement('option');
+  opt.value = y; opt.textContent = y;
+  if (y === curYear) opt.selected = true;
+  yearSel.appendChild(opt);
+}
+
+// Default month to current
+document.getElementById('sel-month').value = new Date().getMonth() + 1;
+
+// ─── PRE-FILL FROM URL ────────────────────────────────────────────────────────
+const urlP = new URLSearchParams(window.location.search);
+if (urlP.get('sign') !== null) {
+  selectedSign = +urlP.get('sign');
+  document.querySelectorAll('.sign-card').forEach(c => {
+    c.classList.toggle('selected', +c.dataset.sign === selectedSign);
+  });
+}
+
+// ─── SIGN SELECTION ───────────────────────────────────────────────────────────
+document.querySelectorAll('.sign-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.sign-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedSign = +card.dataset.sign;
+    document.getElementById('sel-error').style.display = 'none';
+  });
+});
+
+// ─── GENERATE BUTTON ──────────────────────────────────────────────────────────
+document.getElementById('get-monthly-btn').addEventListener('click', async () => {
+  if (selectedSign === null) {
+    document.getElementById('sel-error').style.display = 'flex';
+    return;
+  }
+  const month = +document.getElementById('sel-month').value;
+  const year  = +document.getElementById('sel-year').value;
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  showLoading(`Consulting the stars for ${SIGNS[selectedSign]} · ${MONTHS[month-1]} ${year}…`);
+
+  try {
+    const resp = await fetch('/api/monthly', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ moonSign: selectedSign, moonSignName: SIGNS[selectedSign], month, year }),
+    });
+    const json = await resp.json();
+    hideLoading();
+    if (!json.success) throw new Error(json.error);
+    displayMonthly(json.horoscope, selectedSign, month, year);
+  } catch (e) {
+    hideLoading();
+    document.getElementById('themes-output').innerHTML =
+      `<div class="alert alert-error"><span>⚠</span><span>Error: ${e.message}</span></div>`;
+    document.getElementById('monthly-results').style.display = 'block';
+  }
+});
+
+function displayMonthly(text, sign, month, year) {
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  document.getElementById('result-badge').textContent = `${SYMBOLS[sign]} ${SIGNS[sign]} · ${MONTHS[month-1]} ${year}`;
+  document.getElementById('result-title').textContent = `${MONTHS[month-1]} ${year} Horoscope for ${SIGNS[sign]} (${SANSKRIT[sign]})`;
+
+  // Split text into: intro block + sections (each starting with ##)
+  const sectionRegex = /^(##\s+.+)$/gm;
+  const parts = text.split(sectionRegex).filter(s => s.trim());
+  // parts alternates: [intro?, heading, body, heading, body, ...]
+
+  // Separate intro (everything before first ## heading)
+  let intro = '';
+  let sectionPairs = [];
+  let i = 0;
+  if (parts[0] && !parts[0].startsWith('##')) {
+    intro = parts[0];
+    i = 1;
+  }
+  while (i < parts.length - 1) {
+    if (parts[i].startsWith('##')) {
+      sectionPairs.push({ heading: parts[i].replace(/^##\s+/, ''), body: parts[i + 1] || '' });
+      i += 2;
+    } else { i++; }
+  }
+
+  // Rating from the Overall section
+  const ratingMatch = text.match(/(\d(?:\.\d)?)\s*\/\s*5/);
+
+  let html = '';
+
+  // ── Rating bar ──
+  if (ratingMatch) {
+    const r = parseFloat(ratingMatch[1]);
+    const stars = Array.from({length:5}, (_,i) =>
+      `<span class="rating-star${i < Math.round(r) ? '' : ' empty'}">★</span>`
+    ).join('');
+    html += `<div class="monthly-rating-bar">
+      <div class="rating" style="justify-content:center;font-size:1.4rem;gap:.25rem">${stars}</div>
+      <div class="monthly-rating-label">Monthly Rating: ${r}/5</div>
+    </div>`;
+  }
+
+  // ── Intro / transit summary card ──
+  if (intro.trim()) {
+    html += `<div class="monthly-intro card">${renderMarkdown(intro.trim())}</div>`;
+  }
+
+  // ── Accordion sections ──
+  html += `<div class="accordion" id="monthly-accordion">`;
+  sectionPairs.forEach((sec, idx) => {
+    const id = `acc-${idx}`;
+    // Icon extraction (first emoji char if present)
+    const iconMatch = sec.heading.match(/[\u{1F300}-\u{1FAFF}]|[\u2600-\u27BF]/u);
+    const icon = iconMatch ? iconMatch[0] : '✦';
+    const headingText = sec.heading.replace(/[\u{1F300}-\u{1FAFF}]/gu, '').replace(/[\u2600-\u27BF]/g, '').trim();
+    // First section (Wealth) open by default
+    const isOpen = idx === 0;
+    html += `
+    <div class="acc-item${isOpen ? ' open' : ''}">
+      <button class="acc-header" onclick="toggleAcc(this)" aria-expanded="${isOpen}" aria-controls="${id}">
+        <span class="acc-icon-wrap">${icon}</span>
+        <span class="acc-title">${headingText}</span>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="acc-body" id="${id}" ${isOpen ? '' : 'hidden'}>
+        <div class="acc-body-inner markdown-content">${renderMarkdown(sec.body.trim())}</div>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+
+  document.getElementById('themes-output').innerHTML = html;
+  document.getElementById('monthly-results').style.display = 'block';
+  setTimeout(() => document.getElementById('monthly-results').scrollIntoView({ behavior:'smooth' }), 100);
+}
+
+function toggleAcc(btn) {
+  const item = btn.closest('.acc-item');
+  const body = btn.nextElementSibling;
+  const isOpen = item.classList.contains('open');
+  item.classList.toggle('open', !isOpen);
+  btn.setAttribute('aria-expanded', String(!isOpen));
+  if (isOpen) {
+    body.setAttribute('hidden', '');
+  } else {
+    body.removeAttribute('hidden');
+    // Smooth scroll into view after a tick
+    setTimeout(() => btn.scrollIntoView({ behavior:'smooth', block:'nearest' }), 50);
+  }
+}
+
+function parseAISections(text) {
+  const sections = {};
+  const headers = text.match(/^##\s+.+$/gm) || [];
+  headers.forEach((h, i) => {
+    const key = h.replace(/^#+\s+/, '').toLowerCase().replace(/[^a-z]/g, '_');
+    const start = text.indexOf(h) + h.length;
+    const end = i + 1 < headers.length ? text.indexOf(headers[i+1]) : text.length;
+    sections[key] = text.slice(start, end).trim();
+  });
+  return sections;
+}
+
+document.getElementById('try-another-btn').addEventListener('click', () => {
+  document.getElementById('monthly-results').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

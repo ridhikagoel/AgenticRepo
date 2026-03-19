@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yearly Horoscope — Jyotish Vedic Astrology</title>
+  <meta name="description" content="Annual Vedic horoscope for all 12 moon signs — Jupiter transit, Saturn Sade Sati, Rahu-Ketu effects, quarterly predictions." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/"><span class="star">✦</span> Jyotish</a>
+    <button class="nav-toggle" id="nav-toggle">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="/">Home</a><a href="birth-chart.html">Birth Chart</a>
+      <a href="monthly.html">Monthly</a><a href="yearly.html" class="active">Yearly</a>
+      <a href="birth-chart.html" class="nav-cta btn btn-sm">Get Your Chart ✦</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="hero-badge">✦ Annual Rashi Horoscope ✦</div>
+  <h1 class="display-title" style="font-size:clamp(1.8rem,4vw,3rem);margin-top:.75rem">Yearly Horoscope</h1>
+  <p class="subtitle">Select your Moon Sign (Rashi) and year for a comprehensive annual Vedic forecast — Jupiter transit, Saturn effects, quarterly breakdowns, and remedies.</p>
+</div>
+
+<!-- MAIN -->
+<main style="padding:3rem 0 5rem">
+<div class="container">
+
+  <!-- SELECTOR -->
+  <div class="card" style="max-width:900px;margin:0 auto 3rem">
+    <div class="card-header">
+      <span class="card-icon">🪐</span>
+      <span class="card-title">Select Moon Sign (Rashi) & Year</span>
+    </div>
+
+    <div style="margin-bottom:1.5rem">
+      <div class="form-label" style="margin-bottom:.75rem">Your Moon Sign (Janma Rashi)</div>
+      <div class="sign-grid" id="sign-grid">
+        <div class="sign-card" data-sign="0">
+          <div class="sign-img-circle sign-bg-0"><span>🐏</span></div>
+          <div class="name">Aries</div><div class="sanskrit">Mesha</div>
+        </div>
+        <div class="sign-card" data-sign="1">
+          <div class="sign-img-circle sign-bg-1"><span>🐂</span></div>
+          <div class="name">Taurus</div><div class="sanskrit">Vrishabha</div>
+        </div>
+        <div class="sign-card" data-sign="2">
+          <div class="sign-img-circle sign-bg-2"><span>👫</span></div>
+          <div class="name">Gemini</div><div class="sanskrit">Mithuna</div>
+        </div>
+        <div class="sign-card" data-sign="3">
+          <div class="sign-img-circle sign-bg-3"><span>🦀</span></div>
+          <div class="name">Cancer</div><div class="sanskrit">Karka</div>
+        </div>
+        <div class="sign-card" data-sign="4">
+          <div class="sign-img-circle sign-bg-4"><span>🦁</span></div>
+          <div class="name">Leo</div><div class="sanskrit">Simha</div>
+        </div>
+        <div class="sign-card" data-sign="5">
+          <div class="sign-img-circle sign-bg-5"><span>🌾</span></div>
+          <div class="name">Virgo</div><div class="sanskrit">Kanya</div>
+        </div>
+        <div class="sign-card" data-sign="6">
+          <div class="sign-img-circle sign-bg-6"><span>⚖️</span></div>
+          <div class="name">Libra</div><div class="sanskrit">Tula</div>
+        </div>
+        <div class="sign-card" data-sign="7">
+          <div class="sign-img-circle sign-bg-7"><span>🦂</span></div>
+          <div class="name">Scorpio</div><div class="sanskrit">Vrishchika</div>
+        </div>
+        <div class="sign-card" data-sign="8">
+          <div class="sign-img-circle sign-bg-8"><span>🏹</span></div>
+          <div class="name">Sagittarius</div><div class="sanskrit">Dhanu</div>
+        </div>
+        <div class="sign-card" data-sign="9">
+          <div class="sign-img-circle sign-bg-9"><span>🐊</span></div>
+          <div class="name">Capricorn</div><div class="sanskrit">Makara</div>
+        </div>
+        <div class="sign-card" data-sign="10">
+          <div class="sign-img-circle sign-bg-10"><span>🏺</span></div>
+          <div class="name">Aquarius</div><div class="sanskrit">Kumbha</div>
+        </div>
+        <div class="sign-card" data-sign="11">
+          <div class="sign-img-circle sign-bg-11"><span>🐟</span></div>
+          <div class="name">Pisces</div><div class="sanskrit">Meena</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group" style="max-width:240px">
+      <label class="form-label" for="sel-year">Year</label>
+      <select class="form-control" id="sel-year"></select>
+    </div>
+
+    <div id="sel-error" class="alert alert-warning" style="display:none">
+      <span>⚠</span><span>Please select your Moon Sign first.</span>
+    </div>
+
+    <button class="btn btn-primary" id="get-yearly-btn">
+      ✦ Get Yearly Horoscope
+    </button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="yearly-results" style="display:none;max-width:1000px;margin:0 auto">
+
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <div class="hero-badge" id="result-badge"></div>
+      <h2 id="result-title" class="section-title" style="font-size:1.8rem;margin-top:.75rem"></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div id="yearly-output"></div>
+
+    <div style="text-align:center;margin-top:3rem">
+      <button class="btn btn-outline" id="try-another-btn">← Try Another Sign or Year</button>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">✦ Jyotish</div>
+  <p class="footer-tagline">Classical Vedic Astrology · Annual Rashi Predictions</p>
+  <span class="om-symbol">ॐ</span>
+  <div class="footer-links">
+    <a href="/">Home</a><a href="birth-chart.html">Birth Chart</a>
+    <a href="monthly.html">Monthly</a><a href="yearly.html">Yearly</a>
+  </div>
+  <p class="footer-copy">Annual forecasts based on Jupiter, Saturn, and Rahu-Ketu transits per Vedic Jyotish.</p>
+</footer>
+
+<button class="scroll-top" aria-label="Scroll to top">↑</button>
+
+<script src="js/app.js"></script>
+<script>
+const SIGNS    = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const SANSKRIT = ['Mesha','Vrishabha','Mithuna','Karka','Simha','Kanya','Tula','Vrishchika','Dhanu','Makara','Kumbha','Meena'];
+const SYMBOLS  = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+
+let selectedSign = null;
+
+// Year selector
+const yearSel = document.getElementById('sel-year');
+const curYear = new Date().getFullYear();
+for (let y = curYear - 1; y <= curYear + 5; y++) {
+  const opt = document.createElement('option');
+  opt.value = y; opt.textContent = y;
+  if (y === curYear) opt.selected = true;
+  yearSel.appendChild(opt);
+}
+
+// Sign selection
+document.querySelectorAll('.sign-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.sign-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedSign = +card.dataset.sign;
+    document.getElementById('sel-error').style.display = 'none';
+  });
+});
+
+// Pre-fill from URL
+const urlP = new URLSearchParams(window.location.search);
+if (urlP.get('sign') !== null) {
+  selectedSign = +urlP.get('sign');
+  document.querySelectorAll('.sign-card').forEach(c => {
+    c.classList.toggle('selected', +c.dataset.sign === selectedSign);
+  });
+}
+
+document.getElementById('get-yearly-btn').addEventListener('click', async () => {
+  if (selectedSign === null) {
+    document.getElementById('sel-error').style.display = 'flex';
+    return;
+  }
+  const year = +document.getElementById('sel-year').value;
+
+  showLoading(`Calculating annual forecast for ${SIGNS[selectedSign]} ${year}…`);
+
+  try {
+    const resp = await fetch('/api/yearly', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ moonSign: selectedSign, moonSignName: SIGNS[selectedSign], year }),
+    });
+    const json = await resp.json();
+    hideLoading();
+    if (!json.success) throw new Error(json.error);
+    displayYearly(json.horoscope, selectedSign, year);
+  } catch (e) {
+    hideLoading();
+    document.getElementById('yearly-output').innerHTML =
+      `<div class="alert alert-error"><span>⚠</span><span>Error: ${e.message}</span></div>`;
+    document.getElementById('yearly-results').style.display = 'block';
+  }
+});
+
+function displayYearly(text, sign, year) {
+  document.getElementById('result-badge').textContent = `${SYMBOLS[sign]} ${SIGNS[sign]} · ${year}`;
+  document.getElementById('result-title').textContent = `${year} Annual Horoscope for ${SIGNS[sign]} (${SANSKRIT[sign]})`;
+
+  // Rating
+  const ratingMatch = text.match(/(\d(?:\.\d)?)\s*\/\s*5/);
+  let html = '';
+  if (ratingMatch) {
+    const r = parseFloat(ratingMatch[1]);
+    const stars = Array.from({length:5}, (_,i) =>
+      `<span class="rating-star${i < Math.round(r) ? '' : ' empty'}">★</span>`
+    ).join('');
+    html += `<div style="text-align:center;margin-bottom:2rem">
+      <div class="rating" style="justify-content:center;margin-bottom:.5rem;font-size:1.5rem">${stars}</div>
+      <div style="color:var(--gold);font-family:'Cinzel',serif;font-size:.9rem">Annual Rating: ${r}/5</div>
+    </div>`;
+  }
+
+  html += `<div class="analysis-output markdown-content">${renderMarkdown(text)}</div>`;
+
+  document.getElementById('yearly-output').innerHTML = html;
+  document.getElementById('yearly-results').style.display = 'block';
+
+  setTimeout(() => document.getElementById('yearly-results').scrollIntoView({ behavior:'smooth' }), 100);
+}
+
+document.getElementById('try-another-btn').addEventListener('click', () => {
+  document.getElementById('yearly-results').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birth Chart — Jyotish Vedic Astrology</title>
+  <meta name="description" content="Calculate your Vedic birth chart with Lagna, Navamsha, Dashamamsha, Vimshottari Dasha, and full planetary analysis." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/"><span class="star">✦</span> Jyotish</a>
+    <button class="nav-toggle" id="nav-toggle">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="/">Home</a>
+      <a href="birth-chart.html" class="active">Birth Chart</a>
+      <a href="monthly.html">Monthly</a>
+      <a href="yearly.html">Yearly</a>
+      <a href="birth-chart.html" class="nav-cta btn btn-sm">Get Your Chart ✦</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="hero-badge">✦ Parashara Jyotish Analysis ✦</div>
+  <h1 class="display-title" style="font-size:clamp(1.8rem,4vw,3rem);margin-top:.75rem">Birth Chart Analysis</h1>
+  <p class="subtitle">Enter your birth details for a complete Vedic astrology reading — Lagna chart, Navamsha, divisional charts, Vimshottari Dasha, and AI-powered life predictions.</p>
+</div>
+
+<!-- MAIN -->
+<main style="padding:3rem 0 5rem">
+<div class="container">
+
+  <!-- ── BIRTH DETAILS FORM ── -->
+  <div class="card" style="max-width:780px;margin:0 auto 3rem" id="form-section">
+    <div class="card-header">
+      <span class="card-icon">📅</span>
+      <span class="card-title">Birth Details (Janma Vivaran)</span>
+    </div>
+
+    <form id="chart-form">
+      <!-- Date -->
+      <div class="form-row-3">
+        <div class="form-group">
+          <label class="form-label" for="dob-day">Day</label>
+          <input class="form-control" id="dob-day" name="day" type="number" min="1" max="31" placeholder="DD" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="dob-month">Month</label>
+          <select class="form-control" id="dob-month" name="month" required>
+            <option value="">Month</option>
+            <option value="1">January</option><option value="2">February</option>
+            <option value="3">March</option><option value="4">April</option>
+            <option value="5">May</option><option value="6">June</option>
+            <option value="7">July</option><option value="8">August</option>
+            <option value="9">September</option><option value="10">October</option>
+            <option value="11">November</option><option value="12">December</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="dob-year">Year</label>
+          <input class="form-control" id="dob-year" name="year" type="number" min="1900" max="2100" placeholder="YYYY" required />
+        </div>
+      </div>
+
+      <!-- Time -->
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="tob-hour">Birth Hour (0–23)</label>
+          <input class="form-control" id="tob-hour" name="hour" type="number" min="0" max="23" placeholder="HH (24h)" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tob-minute">Birth Minute</label>
+          <input class="form-control" id="tob-minute" name="minute" type="number" min="0" max="59" placeholder="MM" required />
+        </div>
+      </div>
+
+      <!-- Place -->
+      <div class="form-group">
+        <label class="form-label" for="pob-place">Place of Birth</label>
+        <div class="place-wrapper">
+          <input class="form-control" id="pob-place" name="place" type="text" placeholder="Type city name…" autocomplete="off" />
+        </div>
+        <div class="form-hint">Type at least 3 characters — coordinates will auto-fill</div>
+      </div>
+
+      <div class="form-row-3">
+        <div class="form-group">
+          <label class="form-label" for="pob-lat">Latitude (°N)</label>
+          <input class="form-control" id="pob-lat" type="number" step="0.0001" placeholder="e.g. 28.6139" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pob-lon">Longitude (°E)</label>
+          <input class="form-control" id="pob-lon" type="number" step="0.0001" placeholder="e.g. 77.2090" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pob-utc">UTC Offset (h)</label>
+          <input class="form-control" id="pob-utc" type="number" step="0.5" placeholder="e.g. 5.5" required />
+          <div class="form-hint">India = +5.5</div>
+        </div>
+      </div>
+
+      <div id="form-error" class="alert alert-error" style="display:none"></div>
+
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem">
+        <button type="submit" class="btn btn-primary" id="calc-btn">
+          ✦ Calculate My Chart
+        </button>
+        <button type="button" class="btn btn-ghost" id="demo-btn">Try Demo Chart</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ── RESULTS ── -->
+  <div id="results-section" style="display:none">
+
+    <!-- Core Info -->
+    <div class="card mb-4" id="core-info-card">
+      <div class="card-header">
+        <span class="card-icon">🌟</span>
+        <span class="card-title">Core Astrological Identity</span>
+      </div>
+      <div class="info-grid" id="core-info"></div>
+    </div>
+
+    <div class="grid-2" style="gap:2rem;align-items:start">
+
+      <!-- Chart -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🪐</span>
+            <span class="card-title">Divisional Charts</span>
+          </div>
+          <div id="chart-area" style="margin-top:.5rem"></div>
+        </div>
+      </div>
+
+      <!-- Planets -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">⭐</span>
+            <span class="card-title">Planetary Positions (D1)</span>
+          </div>
+          <div id="planet-table-area" style="overflow-x:auto;margin-top:.25rem"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analysis Tabs -->
+    <div style="margin-top:2rem" data-tabs>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-dasha">⏳ Vimshottari Dasha</button>
+        <button class="tab-btn" data-tab="tab-yogas">✨ Yogas</button>
+        <button class="tab-btn" data-tab="tab-divisional">📊 Divisional Details</button>
+        <button class="tab-btn" data-tab="tab-ai">🔮 AI Analysis</button>
+      </div>
+
+      <!-- Dasha -->
+      <div class="tab-panel active" id="tab-dasha">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">⏳</span>
+            <span class="card-title">Vimshottari Dasha Timeline</span>
+          </div>
+          <p class="text-sm text-muted mb-2">Click any row to expand Antardashas. Current period highlighted in gold.</p>
+          <div id="dasha-table-area"></div>
+        </div>
+      </div>
+
+      <!-- Yogas -->
+      <div class="tab-panel" id="tab-yogas">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">✨</span>
+            <span class="card-title">Detected Yogas</span>
+          </div>
+          <p class="text-sm text-muted mb-3">Yogas are special planetary combinations that indicate notable life themes. The AI analysis below includes additional yogas.</p>
+          <div id="yoga-area"></div>
+        </div>
+      </div>
+
+      <!-- Divisional Details -->
+      <div class="tab-panel" id="tab-divisional">
+        <div class="grid-2" style="gap:1.5rem">
+          <div class="card">
+            <div class="card-header"><span class="card-icon">💠</span><span class="card-title">Navamsha D9 — Soul & Marriage</span></div>
+            <div id="d9-table" style="overflow-x:auto;margin-top:.25rem"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-icon">💼</span><span class="card-title">Dashamamsha D10 — Career</span></div>
+            <div id="d10-table" style="overflow-x:auto;margin-top:.25rem"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-icon">👶</span><span class="card-title">Saptamamsha D7 — Children</span></div>
+            <div id="d7-table" style="overflow-x:auto;margin-top:.25rem"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-icon">💰</span><span class="card-title">Hora D2 — Wealth</span></div>
+            <div id="d2-table" style="overflow-x:auto;margin-top:.25rem"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Analysis -->
+      <div class="tab-panel" id="tab-ai">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🔮</span>
+            <span class="card-title">AI Jyotish Analysis (Claude Opus)</span>
+          </div>
+          <div id="ai-analysis-area">
+            <div class="alert alert-info">
+              <span>ℹ</span>
+              <span>Click "Generate AI Analysis" to receive a deep, personalized Vedic reading from Claude AI based on your chart.</span>
+            </div>
+            <button class="btn btn-primary" id="gen-analysis-btn">✦ Generate AI Analysis</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">✦ Jyotish</div>
+  <p class="footer-tagline">Classical Vedic Astrology · Lahiri Ayanamsha · Whole Sign Houses</p>
+  <span class="om-symbol">ॐ</span>
+  <div class="footer-links">
+    <a href="/">Home</a><a href="birth-chart.html">Birth Chart</a>
+    <a href="monthly.html">Monthly</a><a href="yearly.html">Yearly</a>
+  </div>
+  <p class="footer-copy">Calculations use Jean Meeus algorithms with Lahiri ayanamsha. For educational purposes.</p>
+</footer>
+
+<button class="scroll-top" aria-label="Scroll to top">↑</button>
+
+<script src="js/vedic-calc.js"></script>
+<script src="js/chart-display.js"></script>
+<script src="js/app.js"></script>
+<script>
+// ─── DEMO DATA ──────────────────────────────────────────────────────────────
+const DEMO = { day:1, month:9, year:1985, hour:15, minute:18, lat:30.3782, lon:76.8, utc:5.5, place:'Ambala Cantonment, Haryana, India' };
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function divTableHtml(divChart) {
+  const ORDER = ['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Rahu','Ketu'];
+  const ascSign = divChart.ascendant.sign;
+  let h = `<table class="planet-table"><thead><tr><th>Planet</th><th>Sign</th><th>House</th></tr></thead><tbody>
+    <tr><td><strong>Ascendant</strong></td><td>${ascSign}</td><td>1</td></tr>`;
+  for (const name of ORDER) {
+    const p = divChart.planets[name];
+    if (!p) continue;
+    h += `<tr><td>${name}</td><td>${p.sign}</td><td style="text-align:center">${p.house}</td></tr>`;
+  }
+  return h + '</tbody></table>';
+}
+
+// ─── FORM SUBMIT ─────────────────────────────────────────────────────────────
+let currentChart = null;
+let currentBirthDetails = null;
+
+async function submitChart(data) {
+  showLoading('Calculating celestial positions…');
+  try {
+    const resp = await fetch('/api/chart', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const json = await resp.json();
+    hideLoading();
+    if (!json.success) throw new Error(json.error);
+    displayChart(json.chart, data);
+  } catch (e) {
+    hideLoading();
+    document.getElementById('form-error').textContent = 'Error: ' + e.message;
+    document.getElementById('form-error').style.display = 'flex';
+  }
+}
+
+function displayChart(chart, data) {
+  currentChart = chart;
+  currentBirthDetails = {
+    date: `${data.day}/${data.month}/${data.year}`,
+    time: `${String(data.hour).padStart(2,'0')}:${String(data.minute).padStart(2,'0')}`,
+    place: data.place || 'As specified',
+    lat: data.lat, lon: data.lon, utcOffset: data.utcOffset,
+  };
+
+  document.getElementById('results-section').style.display = 'block';
+  document.getElementById('form-section').style.display = 'none';
+
+  // Core info
+  const { planets, ascendant, nakshatra, ayanamsha } = chart;
+  const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('core-info').innerHTML = `
+    <div class="info-item">
+      <div class="info-label">Ascendant (Lagna)</div>
+      <div class="info-value">${ascendant.sign} ${parseFloat(ascendant.degree).toFixed(1)}°</div>
+      <div class="info-sub">Lord: ${ascendant.lord}</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Moon Sign (Rashi)</div>
+      <div class="info-value">${planets.Moon.sign}</div>
+      <div class="info-sub">${planets.Moon.formatted}</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Sun Sign</div>
+      <div class="info-value">${planets.Sun.sign}</div>
+      <div class="info-sub">${planets.Sun.formatted}</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Nakshatra</div>
+      <div class="info-value">${nakshatra.name}</div>
+      <div class="info-sub">Pada ${nakshatra.pada} · Lord: ${nakshatra.lord}</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Nakshatra Deity</div>
+      <div class="info-value">${nakshatra.deity}</div>
+      <div class="info-sub">Symbol: ${nakshatra.symbol}</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Ayanamsha</div>
+      <div class="info-value">Lahiri ${ayanamsha}°</div>
+      <div class="info-sub">Sidereal system</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Current Mahadasha</div>
+      <div class="info-value">${chart.dasha.dashas[0]?.lord}</div>
+      <div class="info-sub">${chart.dasha.dashas[0]?.start} → ${chart.dasha.dashas[0]?.end}</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Current Antardasha</div>
+      <div class="info-value">${chart.dasha.dashas[0]?.antardashas[0]?.lord}</div>
+      <div class="info-sub">${chart.dasha.dashas[0]?.antardashas[0]?.start} → ${chart.dasha.dashas[0]?.antardashas[0]?.end}</div>
+    </div>
+  `;
+
+  // Charts
+  ChartDisplay.renderAllCharts(document.getElementById('chart-area'), chart.divisionalCharts);
+
+  // Planet table
+  renderPlanetTable(chart.planets, 'planet-table-area');
+
+  // Dasha
+  renderDashaTable(chart.dasha, 'dasha-table-area');
+
+  // Yogas
+  renderYogas(chart.yogas, 'yoga-area');
+
+  // Divisional detail tables
+  document.getElementById('d9-table').innerHTML  = divTableHtml(chart.divisionalCharts.D9);
+  document.getElementById('d10-table').innerHTML = divTableHtml(chart.divisionalCharts.D10);
+  document.getElementById('d7-table').innerHTML  = divTableHtml(chart.divisionalCharts.D7);
+  document.getElementById('d2-table').innerHTML  = divTableHtml(chart.divisionalCharts.D2);
+
+  // Re-init tabs
+  initTabs('[data-tabs]');
+
+  // Scroll to results
+  setTimeout(() => document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' }), 100);
+}
+
+// ─── AI ANALYSIS ─────────────────────────────────────────────────────────────
+document.getElementById('gen-analysis-btn')?.addEventListener('click', async () => {
+  if (!currentChart) return;
+  showLoading('Consulting the Jyotish oracle… This may take a moment.');
+  const btn = document.getElementById('gen-analysis-btn');
+  btn.disabled = true;
+  try {
+    const resp = await fetch('/api/analysis', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chart: currentChart, birthDetails: currentBirthDetails }),
+    });
+    const json = await resp.json();
+    hideLoading();
+    if (!json.success) throw new Error(json.error);
+    document.getElementById('ai-analysis-area').innerHTML =
+      `<div class="analysis-output markdown-content">${renderMarkdown(json.analysis)}</div>`;
+  } catch (e) {
+    hideLoading();
+    document.getElementById('ai-analysis-area').innerHTML =
+      `<div class="alert alert-error"><span>⚠</span><span>Analysis failed: ${e.message}. Please ensure your API key is set.</span></div>
+       <button class="btn btn-primary" id="gen-analysis-btn">✦ Generate AI Analysis</button>`;
+    document.getElementById('gen-analysis-btn').addEventListener('click', arguments.callee);
+    btn.disabled = false;
+  }
+});
+
+// ─── FORM SUBMIT HANDLER ──────────────────────────────────────────────────────
+document.getElementById('chart-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  document.getElementById('form-error').style.display = 'none';
+  const fd = new FormData(e.target);
+  const data = {
+    day: +fd.get('day'), month: +fd.get('month'), year: +fd.get('year'),
+    hour: +document.getElementById('tob-hour').value,
+    minute: +document.getElementById('tob-minute').value,
+    lat: +document.getElementById('pob-lat').value,
+    lon: +document.getElementById('pob-lon').value,
+    utcOffset: +document.getElementById('pob-utc').value,
+    place: document.getElementById('pob-place').value,
+  };
+  if (!data.lat || !data.lon) {
+    document.getElementById('form-error').textContent = 'Please select a place from the suggestions to auto-fill coordinates.';
+    document.getElementById('form-error').style.display = 'flex';
+    return;
+  }
+  await submitChart(data);
+});
+
+// ─── DEMO BUTTON ──────────────────────────────────────────────────────────────
+document.getElementById('demo-btn').addEventListener('click', () => {
+  document.getElementById('dob-day').value   = DEMO.day;
+  document.getElementById('dob-month').value = DEMO.month;
+  document.getElementById('dob-year').value  = DEMO.year;
+  document.getElementById('tob-hour').value   = DEMO.hour;
+  document.getElementById('tob-minute').value = DEMO.minute;
+  document.getElementById('pob-lat').value   = DEMO.lat;
+  document.getElementById('pob-lon').value   = DEMO.lon;
+  document.getElementById('pob-utc').value   = DEMO.utc;
+  document.getElementById('pob-place').value = DEMO.place;
+  submitChart({ ...DEMO, utcOffset: DEMO.utc });
+});
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  initPlaceInput('pob-place', 'pob-lat', 'pob-lon', 'pob-utc');
+
+  // Pre-fill from URL params
+  const p = new URLSearchParams(window.location.search);
+  if (p.get('demo')) document.getElementById('demo-btn').click();
+});
+</script>
+</body>
+</html>

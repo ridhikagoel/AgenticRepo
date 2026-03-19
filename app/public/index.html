@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jyotish — Vedic Astrology | Deep Parashara Analysis</title>
+  <meta name="description" content="Professional Vedic astrology powered by classical Jyotish — Lagna chart, Navamsha, Vimshottari Dasha, and AI-powered life predictions." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="star">✦</span> Jyotish
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="/" class="active">Home</a>
+      <a href="birth-chart.html">Birth Chart</a>
+      <a href="monthly.html">Monthly</a>
+      <a href="yearly.html">Yearly</a>
+      <a href="birth-chart.html" class="nav-cta btn btn-sm">Get Your Chart ✦</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="stars-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Classical Vedic Jyotish ✦</div>
+    <h1 class="display-title">Know Your Cosmic Destiny</h1>
+    <p class="hero-subtitle">
+      Unlock the ancient wisdom of Parashara Jyotish — precise birth chart analysis with Lagna, Navamsha, Vimshottari Dasha, and AI-powered predictions.
+    </p>
+    <div class="hero-actions">
+      <a href="birth-chart.html" class="btn btn-primary btn-lg">
+        ✦ Calculate Birth Chart
+      </a>
+      <a href="monthly.html" class="btn btn-outline btn-lg">
+        Monthly Horoscope
+      </a>
+    </div>
+  </div>
+  <div class="hero-mandala"></div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" style="padding-top:100px">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Complete Vedic Analysis</h2>
+      <div class="divider"></div>
+      <p>Everything from classical Jyotish in one place — accurate calculations, deep interpretations, AI-powered insights</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🪐</div>
+        <h3>Lagna Chart (D1)</h3>
+        <p>Full South Indian style birth chart with all 9 planets in their sidereal positions using Lahiri ayanamsha.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💠</div>
+        <h3>Navamsha (D9)</h3>
+        <p>The soul chart — reveals dharma, marriage, and spiritual life. Essential for deep character and destiny analysis.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💼</div>
+        <h3>Dashamamsha (D10)</h3>
+        <p>Career divisional chart. Reveals professional destiny, business success, and social status potential.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👶</div>
+        <h3>Saptamamsha (D7)</h3>
+        <p>Children chart. Insights into progeny, creativity, legacy, and connection with the 5th house themes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Hora Chart (D2)</h3>
+        <p>Wealth analysis through the hora divisional chart — Sun and Moon hora positions and Dhana yoga detection.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏳</div>
+        <h3>Vimshottari Dasha</h3>
+        <p>Complete Mahadasha → Antardasha → Pratyantardasha timeline with current period highlighted.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <h3>Nakshatra Analysis</h3>
+        <p>Moon nakshatra, pada, deity, and lord. 27 nakshatras with their symbolic meanings and life implications.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔮</div>
+        <h3>Yoga Detection</h3>
+        <p>Automatic detection of Raj yogas, Pancha Mahapurusha yogas, Gajakesari, Budha-Aditya, and Dhana yogas.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Jyotish Predictions</h3>
+        <p>Claude-powered analysis delivering deep, personalized interpretations — career, wealth, relationships, health, and timing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="background:rgba(200,134,14,0.04);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">How It Works</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-3" style="gap:2rem">
+      <div style="text-align:center">
+        <div style="width:64px;height:64px;background:var(--gold-dim);border:1px solid var(--border-b);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 1.25rem">①</div>
+        <h3 style="color:var(--deep-red);margin-bottom:.5rem">Enter Birth Details</h3>
+        <p style="font-size:.9rem">Date, time, and place of birth. Auto-geocoding converts your place to precise latitude and longitude.</p>
+      </div>
+      <div style="text-align:center">
+        <div style="width:64px;height:64px;background:var(--gold-dim);border:1px solid var(--border-b);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 1.25rem">②</div>
+        <h3 style="color:var(--deep-red);margin-bottom:.5rem">Sidereal Calculation</h3>
+        <p style="font-size:.9rem">Planetary positions computed using Lahiri ayanamsha and Meeus astronomical algorithms. Whole sign house system.</p>
+      </div>
+      <div style="text-align:center">
+        <div style="width:64px;height:64px;background:var(--gold-dim);border:1px solid var(--border-b);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 1.25rem">③</div>
+        <h3 style="color:var(--deep-red);margin-bottom:.5rem">Deep AI Analysis</h3>
+        <p style="font-size:.9rem">Claude AI interprets your chart using classical Parashara and Jaimini principles with personalized life predictions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT VEDIC ASTROLOGY -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:4rem">
+      <div>
+        <div class="hero-badge" style="margin-bottom:1rem">Ancient Science of Light</div>
+        <h2 class="section-title" style="text-align:left">What is Vedic Astrology?</h2>
+        <div class="divider" style="margin:1rem 0"></div>
+        <p style="margin-bottom:1rem">
+          <strong style="color:var(--white)">Jyotisha</strong> — the "Science of Light" — is one of the six Vedangas (limbs of the Vedas), dating back over 5,000 years. Unlike Western astrology, Vedic astrology uses the <em>sidereal zodiac</em>, calculating planetary positions relative to fixed stars.
+        </p>
+        <p style="margin-bottom:1rem">
+          The system incorporates the <strong style="color:var(--white)">27 Nakshatras</strong> (lunar mansions), <strong style="color:var(--white)">Vimshottari Dasha</strong> (planetary period system), and multiple <strong style="color:var(--white)">Divisional Charts</strong> (D1 through D60) for granular life analysis.
+        </p>
+        <p>
+          <strong style="color:var(--white)">Parashara</strong> (Brihat Parashara Hora Shastra), <strong style="color:var(--white)">Jaimini</strong>, and <strong style="color:var(--white)">Nadi Jyotish</strong> form the three pillars of classical Vedic astrology practiced today.
+        </p>
+      </div>
+      <div>
+        <div class="card" style="background:var(--bg-card2)">
+          <div class="card-header">
+            <span class="card-icon">📚</span>
+            <span class="card-title">Classical Texts Referenced</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.75rem;margin-top:.5rem">
+            <div style="padding:.75rem;background:rgba(0,0,0,.3);border-radius:8px;border:1px solid var(--border)">
+              <div style="color:var(--gold);font-weight:600;font-size:.88rem;font-family:'Cinzel',serif">Brihat Parashara Hora Shastra</div>
+              <div style="color:var(--muted);font-size:.8rem;margin-top:.2rem">The foundational text of Vedic astrology — house lords, divisional charts, yogas, dashas</div>
+            </div>
+            <div style="padding:.75rem;background:rgba(0,0,0,.3);border-radius:8px;border:1px solid var(--border)">
+              <div style="color:var(--gold);font-weight:600;font-size:.88rem;font-family:'Cinzel',serif">Jaimini Sutras</div>
+              <div style="color:var(--muted);font-size:.8rem;margin-top:.2rem">Chara karakas, Jaimini aspects, Arudha padas, Navamsha analysis</div>
+            </div>
+            <div style="padding:.75rem;background:rgba(0,0,0,.3);border-radius:8px;border:1px solid var(--border)">
+              <div style="color:var(--gold);font-weight:600;font-size:.88rem;font-family:'Cinzel',serif">Phaladeepika & Saravali</div>
+              <div style="color:var(--muted);font-size:.8rem;margin-top:.2rem">Yoga interpretations, dasha results, planetary karakatwa</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOON SIGNS PREVIEW -->
+<section class="section" style="background:rgba(200,134,14,0.04);border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Explore by Moon Sign</h2>
+      <div class="divider"></div>
+      <p>Select your Rashi for monthly or yearly horoscope predictions</p>
+    </div>
+    <div class="sign-grid" style="max-width:900px;margin:0 auto">
+      <a href="monthly.html?sign=0" class="sign-card"><div class="sign-img-circle sign-bg-0"><span>🐏</span></div><div class="name">Aries</div><div class="sanskrit">Mesha</div></a>
+      <a href="monthly.html?sign=1" class="sign-card"><div class="sign-img-circle sign-bg-1"><span>🐂</span></div><div class="name">Taurus</div><div class="sanskrit">Vrishabha</div></a>
+      <a href="monthly.html?sign=2" class="sign-card"><div class="sign-img-circle sign-bg-2"><span>👫</span></div><div class="name">Gemini</div><div class="sanskrit">Mithuna</div></a>
+      <a href="monthly.html?sign=3" class="sign-card"><div class="sign-img-circle sign-bg-3"><span>🦀</span></div><div class="name">Cancer</div><div class="sanskrit">Karka</div></a>
+      <a href="monthly.html?sign=4" class="sign-card"><div class="sign-img-circle sign-bg-4"><span>🦁</span></div><div class="name">Leo</div><div class="sanskrit">Simha</div></a>
+      <a href="monthly.html?sign=5" class="sign-card"><div class="sign-img-circle sign-bg-5"><span>🌾</span></div><div class="name">Virgo</div><div class="sanskrit">Kanya</div></a>
+      <a href="monthly.html?sign=6" class="sign-card"><div class="sign-img-circle sign-bg-6"><span>⚖️</span></div><div class="name">Libra</div><div class="sanskrit">Tula</div></a>
+      <a href="monthly.html?sign=7" class="sign-card"><div class="sign-img-circle sign-bg-7"><span>🦂</span></div><div class="name">Scorpio</div><div class="sanskrit">Vrishchika</div></a>
+      <a href="monthly.html?sign=8" class="sign-card"><div class="sign-img-circle sign-bg-8"><span>🏹</span></div><div class="name">Sagittarius</div><div class="sanskrit">Dhanu</div></a>
+      <a href="monthly.html?sign=9" class="sign-card"><div class="sign-img-circle sign-bg-9"><span>🐊</span></div><div class="name">Capricorn</div><div class="sanskrit">Makara</div></a>
+      <a href="monthly.html?sign=10" class="sign-card"><div class="sign-img-circle sign-bg-10"><span>🏺</span></div><div class="name">Aquarius</div><div class="sanskrit">Kumbha</div></a>
+      <a href="monthly.html?sign=11" class="sign-card"><div class="sign-img-circle sign-bg-11"><span>🐟</span></div><div class="name">Pisces</div><div class="sanskrit">Meena</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="text-align:center">
+  <div class="container">
+    <div class="hero-badge" style="margin-bottom:1.5rem">Begin Your Journey</div>
+    <h2 class="display-title" style="font-size:clamp(1.8rem,4vw,3rem);margin-bottom:1rem">Discover Your Cosmic Blueprint</h2>
+    <p style="max-width:500px;margin:0 auto 2.5rem;font-size:1.05rem">Enter your birth details and let the ancient science of Jyotish illuminate your life's path.</p>
+    <a href="birth-chart.html" class="btn btn-primary btn-lg">✦ Calculate My Chart</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">✦ Jyotish</div>
+  <p class="footer-tagline">Classical Vedic Astrology · Parashara · Jaimini · Nadi</p>
+  <span class="om-symbol">ॐ</span>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="monthly.html">Monthly Horoscope</a>
+    <a href="yearly.html">Yearly Horoscope</a>
+  </div>
+  <p class="footer-copy">For educational and informational purposes only. Astronomical calculations use Lahiri ayanamsha.</p>
+</footer>
+
+<button class="scroll-top" aria-label="Scroll to top">↑</button>
+<script src="js/app.js"></script>
+</body>
+</html>
